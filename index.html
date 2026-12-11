@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>X Almaty</title>
+  </head>
+  <body>
+    <div id="game-viewport" class="game-viewport">
+      <canvas id="game" hidden></canvas>
+    </div>
+    <div id="game-ui" class="game-ui" hidden>
+      <button id="reload-button" class="reload-button" type="button" aria-label="Reload ammo, 2 reloads remaining" title="Reload ammo, 2 reloads remaining">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 7v5h-5M4 17v-5h5" />
+          <path d="M5.6 9a7 7 0 0 1 11.6-2.6L20 12M18.4 15a7 7 0 0 1-11.6 2.6L4 12" />
+        </svg>
+      </button>
+      <output id="ammo-counter" class="ammo-counter" aria-live="off">Ammo: 100 / 100</output>
+      <button id="fire-button" class="mobile-fire-button" type="button" aria-label="Fire">
+        Fire
+      </button>
+    </div>
+    <dialog
+      id="game-over-dialog"
+      class="game-over-dialog w-[min(90vw,28rem)] border-4 border-t-slate-100 border-l-slate-100 border-r-slate-950 border-b-slate-950 bg-slate-800 p-6 text-center font-mono text-white shadow-[8px_8px_0_#111]"
+      aria-labelledby="game-over-title"
+    >
+      <h2
+        id="game-over-title"
+        class="mb-6 text-2xl font-black uppercase tracking-wider text-emerald-300"
+      ></h2>
+      <div id="game-over-stars" class="game-over-stars" role="img" aria-label="0 out of 3 stars"></div>
+      <button
+        id="restart-button"
+        class="game-over-button px-6 py-3 font-black uppercase tracking-wider text-white"
+        type="button"
+      >
+        Restart
+      </button>
+    </dialog>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
