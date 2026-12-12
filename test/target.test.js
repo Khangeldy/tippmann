@@ -74,6 +74,10 @@ test('health indicator appears after the first hit and changes color with health
   const target = new EmojiTarget({ x: 0, y: 0, health: 3 })
   const healthBarFills = []
   const ctx = {
+    save() {},
+    restore() {},
+    translate() {},
+    scale() {},
     beginPath() {},
     arc() {},
     moveTo() {},
@@ -99,4 +103,38 @@ test('health indicator appears after the first hit and changes color with health
   target.takeDamage(2)
   target.draw(ctx, 2)
   assert.equal(healthBarFills.at(-1).color, '#ef4444')
+})
+
+test('scales target features and health bar with a smaller target radius', () => {
+  const target = new EmojiTarget({ x: 100, y: 80, radius: 30 })
+  const arcRadii = []
+  const healthBarHeights = []
+  let scale = 1
+  const ctx = {
+    save() {},
+    restore() {},
+    translate() {},
+    scale(x) {
+      scale *= x
+    },
+    beginPath() {},
+    arc(_x, _y, radius) {
+      arcRadii.push(radius * scale)
+    },
+    moveTo() {},
+    stroke() {},
+    fillRect(_x, _y, _width, height) {
+      healthBarHeights.push(height)
+    },
+    fillStyle: '',
+  }
+
+  target.takeDamage(0)
+  target.draw(ctx, 0)
+
+  assert.deepEqual(arcRadii, [30, 12, 3, 3])
+  assert.deepEqual(
+    healthBarHeights.map((height) => Number(height.toFixed(1))),
+    [7.2, 4.8, 4.8],
+  )
 })

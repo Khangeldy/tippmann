@@ -72,10 +72,12 @@ function drawHealthIndicator(ctx, target) {
   if (target.lastHitAt === null) return
 
   const { x, y, radius, health, maxHealth } = target
+  const scale = radius / 50
   const barWidth = radius * 2
-  const barHeight = 8
+  const barHeight = 8 * scale
+  const border = 2 * scale
   const barX = x - radius
-  const barY = y - radius - 16
+  const barY = y - radius - 16 * scale
   const healthRatio = health / maxHealth
   const healthColor =
     health === maxHealth
@@ -85,7 +87,12 @@ function drawHealthIndicator(ctx, target) {
         : '#ef4444'
 
   ctx.fillStyle = '#111827'
-  ctx.fillRect(barX - 2, barY - 2, barWidth + 4, barHeight + 4)
+  ctx.fillRect(
+    barX - border,
+    barY - border,
+    barWidth + border * 2,
+    barHeight + border * 2,
+  )
   ctx.fillStyle = '#374151'
   ctx.fillRect(barX, barY, barWidth, barHeight)
   ctx.fillStyle = healthColor
@@ -101,24 +108,28 @@ export class EmojiTarget extends Target {
       (this.lastHitAt !== null && now - this.lastHitAt < HIT_FEEDBACK_DURATION)
     const { x, y, radius } = this
 
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.scale(radius / 50, radius / 50)
     ctx.beginPath()
     ctx.strokeStyle = '#fff'
     ctx.lineWidth = 3
-    ctx.arc(x, y, radius, 0, Math.PI * 2, true)
+    ctx.arc(0, 0, 50, 0, Math.PI * 2, true)
 
     if (isSad) {
-      ctx.moveTo(x + 20, y + 25)
-      ctx.arc(x, y + 25, 20, 0, Math.PI, true)
+      ctx.moveTo(20, 25)
+      ctx.arc(0, 25, 20, 0, Math.PI, true)
     } else {
-      ctx.moveTo(x + 35, y)
-      ctx.arc(x, y, 35, 0, Math.PI, false)
+      ctx.moveTo(35, 0)
+      ctx.arc(0, 0, 35, 0, Math.PI, false)
     }
 
-    ctx.moveTo(x - 10, y - 10)
-    ctx.arc(x - 15, y - 10, 5, 0, Math.PI * 2, true)
-    ctx.moveTo(x + 20, y - 10)
-    ctx.arc(x + 15, y - 10, 5, 0, Math.PI * 2, true)
+    ctx.moveTo(-10, -10)
+    ctx.arc(-15, -10, 5, 0, Math.PI * 2, true)
+    ctx.moveTo(20, -10)
+    ctx.arc(15, -10, 5, 0, Math.PI * 2, true)
     ctx.stroke()
+    ctx.restore()
 
     drawHealthIndicator(ctx, this)
   }

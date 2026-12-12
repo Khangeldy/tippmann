@@ -4,6 +4,8 @@ import bulletImage from './public/6a4DbfYF_o.png'
 import fireShoot1 from './public/fireShoot_FireShoot1.png'
 import fireShoot2 from './public/fireShoot_FireShoot2.png'
 
+const MOBILE_GUN_SCALE = 0.6
+
 export class Gun {
   #ctx
   #canvas
@@ -56,9 +58,7 @@ export class Gun {
 
     this.mobileControls = props.mobileControls
     this.baseZoom = 2.5
-    this.zoom = this.mobileControls
-      ? Math.min(this.baseZoom, this.#width / 320)
-      : this.baseZoom
+    this.zoom = this.#getZoom(this.#width)
     this.visualScale = this.zoom / this.baseZoom
 
     this.gunImage = new Image()
@@ -133,6 +133,12 @@ export class Gun {
     window.addEventListener('blur', () => {
       this.#stopFiring(this.#activeFirePointerId)
     })
+  }
+
+  #getZoom(width) {
+    return this.mobileControls
+      ? Math.min(this.baseZoom, width / 320) * MOBILE_GUN_SCALE
+      : this.baseZoom
   }
 
   #getPointerPosition(event) {
@@ -396,8 +402,8 @@ export class Gun {
     this.#ctx.translate(this.gunPos.x, this.gunPos.y)
     this.#ctx.rotate((this.movingRotation * Math.PI) / 180)
     this.#ctx.shadowColor = 'rgba(0,0,0, 0.1)'
-    this.#ctx.shadowOffsetX = 20
-    this.#ctx.shadowOffsetY = 20
+    this.#ctx.shadowOffsetX = 20 * this.visualScale
+    this.#ctx.shadowOffsetY = 20 * this.visualScale
     this.#ctx.drawImage(
       this.gunImage,
       -61 * this.zoom,
@@ -463,7 +469,7 @@ export class Gun {
       this.mouse.x = this.#aimLaneX
       this.pointPos.x = this.#aimLaneX
       this.gunPos.x = this.#aimLaneX
-      this.zoom = Math.min(this.baseZoom, width / 320)
+      this.zoom = this.#getZoom(width)
       this.visualScale = this.zoom / this.baseZoom
       this.recoil = this.baseRecoil * this.visualScale
       this.barrelCoordenate = {

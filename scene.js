@@ -7,6 +7,8 @@ import gunPng from './public/ibBtxOym_o.png'
 
 const FRAME_INTERVAL = 1000 / 60
 const TARGET_HEALTH = 3
+const TARGET_RADIUS = 50
+const MOBILE_TARGET_RADIUS = 30
 const TARGET_CLEAR_DELAY = 1500
 const BULLET_LIMIT = 100
 const RELOAD_LIMIT = 2
@@ -246,7 +248,7 @@ export class Scene {
       targets: this.#targets,
       width: this.#width,
       height: this.#height,
-      radius: 50,
+      radius: this.#touchControls ? MOBILE_TARGET_RADIUS : TARGET_RADIUS,
     })
     if (spawnPosition) {
       this.#targets.push(
